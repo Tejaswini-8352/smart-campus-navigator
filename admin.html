@@ -6,80 +6,57 @@
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, sans-serif;
-}
-
 body{
 height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
 background:linear-gradient(135deg,#1e3a8a,#2563eb,#22c55e);
-background-size:400% 400%;
-animation:gradientMove 10s ease infinite;
+font-family:Segoe UI;
 }
-
-/* gradient animation */
-
-@keyframes gradientMove{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
-}
-
-/* login box */
 
 .login-box{
 background:rgba(0,0,0,0.45);
 padding:40px;
 border-radius:12px;
-text-align:center;
 color:white;
-backdrop-filter:blur(10px);
-box-shadow:0 10px 30px rgba(0,0,0,0.4);
+text-align:center;
+width:300px;
 }
-
-h2{
-margin-bottom:20px;
-}
-
-/* inputs */
 
 input{
-width:250px;
+width:100%;
 padding:10px;
 margin:10px 0;
 border:none;
 border-radius:6px;
-outline:none;
 }
 
-/* button */
-
 button{
-padding:10px 25px;
+width:100%;
+padding:10px;
 margin-top:10px;
 border:none;
 border-radius:6px;
 background:#22c55e;
 color:white;
 cursor:pointer;
-transition:0.3s;
 }
 
 button:hover{
 background:#16a34a;
-transform:scale(1.05);
 }
 
-.info{
+.register{
+display:block;
 margin-top:15px;
-font-size:13px;
-opacity:0.8;
+color:#60a5fa;
+text-decoration:none;
+font-weight:bold;
+}
+
+.register:hover{
+text-decoration:underline;
 }
 
 </style>
@@ -92,42 +69,33 @@ opacity:0.8;
 
 <h2>Admin Login</h2>
 
-<input type="text" id="username" placeholder="Admin Username"><br>
+<input type="text" id="username" placeholder="Admin Username">
 
-<input type="email" id="email" placeholder="Admin Email"><br>
-
-<input type="password" id="password" placeholder="Password"><br>
+<input type="password" id="password" placeholder="Password">
 
 <button onclick="login()">Login</button>
 
-
-<div class="info">
-
-</div>
+<a href="admin-register.html" class="register">Register</a>
 
 </div>
 
 <script>
 
-/* default admin credentials */
-
-const adminUser = "admin";
-const adminEmail = "admin@campus.com";
-const adminPass = "12345";
-
 function login(){
 
-let u = document.getElementById("username").value;
-let e = document.getElementById("email").value;
-let p = document.getElementById("password").value;
+let user=document.getElementById("username").value.trim();
+let pass=document.getElementById("password").value.trim();
 
-if(u === adminUser && e === adminEmail && p === adminPass){
+/* Admin credentials */
 
-alert("Login Successful");
+if(user==="admin" && pass==="12345"){
+
+/* redirect to admin dashboard */
 
 window.location="admin-dashboard.html";
 
-}else{
+}
+else{
 
 alert("Invalid Admin Credentials");
 
