@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+height:100vh;
+background:#f1f5f9;
+}
+
+/* sidebar */
+
+.sidebar{
+width:240px;
+background:#1e293b;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.menu li{
+list-style:none;
+padding:12px;
+cursor:pointer;
+border-radius:6px;
+margin-bottom:8px;
+}
+
+.menu li:hover{
+background:#334155;
+}
+
+/* translate */
+
+#google_translate_element{
+background:white;
+padding:5px;
+border-radius:5px;
+}
+
+/* main */
+
+.main{
+flex:1;
+padding:30px;
+overflow:auto;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+/* cards */
+
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+width:200px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.icon{
+font-size:35px;
+margin-bottom:10px;
+}
+
+a{
+text-decoration:none;
+color:black;
+}
+
+.logout{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* CRUD sections */
+
+.section{
+display:none;
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:8px;
+margin:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
+}
+
+.add{background:#22c55e;color:white;}
+.update{background:#3b82f6;color:white;}
+.delete{background:#ef4444;color:white;}
+
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+}
+
+table th, table td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Admin Panel</h2>
+
+<ul class="menu">
+
+<li onclick="showSection('dashboard')">Dashboard</li>
+
+<li>
+<a href="https://www.openstreetmap.org/search?lat=18.060407&lon=83.405735&zoom=17#map=17/18.060405/83.405730" style="color:white;">
+Campus Map
+</a>
+</li>
+
+<li>
+<a href="https://mvgr-explore.lovable.app" style="color:white;">
+Indoor Map
+</a>
+</li>
+
+<li onclick="showSection('blocks')">Manage Blocks</li>
+
+<li onclick="showSection('timetable')">Timetable</li>
+
+<li onclick="showSection('analytics')">Analytics</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Hello Admin 👋</h2>
+
+<div id="google_translate_element"></div>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<div id="dashboard" class="cards">
+
+<a href="https://www.openstreetmap.org/search?lat=18.060407&lon=83.405735&zoom=17#map=17/18.060405/83.405730">
+
+<div class="card">
+<div class="icon">🗺</div>
+<h3>Campus Map</h3>
+<p>View MVGR campus map</p>
+</div>
+
+</a>
+
+<a href="https://mvgr-explore.lovable.app">
+
+<div class="card">
+<div class="icon">🏫</div>
+<h3>Indoor Map</h3>
+<p>Navigate building floors</p>
+</div>
+
+</a>
+
+<div class="card" onclick="showSection('blocks')">
+<div class="icon">🏢</div>
+<h3>Manage Blocks</h3>
+<p>Add or edit campus blocks</p>
+</div>
+
+<div class="card" onclick="showSection('timetable')">
+<div class="icon">📅</div>
+<h3>Timetable</h3>
+<p>Manage class schedule</p>
+</div>
+
+<div class="card" onclick="showSection('analytics')">
+<div class="icon">📊</div>
+<h3>Analytics</h3>
+<p>View system data</p>
+</div>
+
+</div>
+
+<!-- BLOCK CRUD -->
+
+<div id="blocks" class="section">
+
+<h3>Manage Blocks</h3>
+
+<input id="blockInput" placeholder="Block Name">
+
+<button class="add" onclick="addBlock()">Insert</button>
+<button class="update" onclick="updateBlock()">Update</button>
+<button class="delete" onclick="deleteBlock()">Delete</button>
+
+<table id="blockTable">
+<tr><th>Block Name</th></tr>
+</table>
+
+</div>
+
+<!-- TIMETABLE CRUD -->
+
+<div id="timetable" class="section">
+
+<h3>Manage Timetable</h3>
+
+<input id="subjectInput" placeholder="Subject">
+<input id="roomInput" placeholder="Room">
+
+<button class="add" onclick="addTime()">Insert</button>
+<button class="update" onclick="updateTime()">Update</button>
+<button class="delete" onclick="deleteTime()">Delete</button>
+
+<table id="timeTable">
+<tr><th>Subject</th><th>Room</th></tr>
+</table>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="section">
+
+<h3>Analytics</h3>
+
+<p>Total Blocks: <span id="totalBlocks">0</span></p>
+
+<p>Total Timetable Entries: <span id="totalTime">0</span></p>
+
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+window.location="home.html";
+}
+
+function showSection(id){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+}
+
+/* BLOCK CRUD */
+
+let blocks=[];
+
+function addBlock(){
+
+let block=document.getElementById("blockInput").value;
+
+if(block==="") return;
+
+blocks.push(block);
+
+renderBlocks();
+
+}
+
+function updateBlock(){
+
+if(blocks.length>0){
+
+blocks[0]=document.getElementById("blockInput").value;
+
+}
+
+renderBlocks();
+
+}
+
+function deleteBlock(){
+
+blocks.pop();
+
+renderBlocks();
+
+}
+
+function renderBlocks(){
+
+let table=document.getElementById("blockTable");
+
+table.innerHTML="<tr><th>Block Name</th></tr>";
+
+blocks.forEach(b=>{
+table.innerHTML+=`<tr><td>${b}</td></tr>`;
+});
+
+document.getElementById("totalBlocks").innerText=blocks.length;
+
+}
+
+/* TIMETABLE CRUD */
+
+let timetable=[];
+
+function addTime(){
+
+let sub=document.getElementById("subjectInput").value;
+let room=document.getElementById("roomInput").value;
+
+if(sub===""||room==="") return;
+
+timetable.push({sub,room});
+
+renderTime();
+
+}
+
+function updateTime(){
+
+if(timetable.length>0){
+
+timetable[0].sub=document.getElementById("subjectInput").value;
+timetable[0].room=document.getElementById("roomInput").value;
+
+}
+
+renderTime();
+
+}
+
+function deleteTime(){
+
+timetable.pop();
+
+renderTime();
+
+}
+
+function renderTime(){
+
+let table=document.getElementById("timeTable");
+
+table.innerHTML="<tr><th>Subject</th><th>Room</th></tr>";
+
+timetable.forEach(t=>{
+table.innerHTML+=`<tr><td>${t.sub}</td><td>${t.room}</td></tr>`;
+});
+
+document.getElementById("totalTime").innerText=timetable.length;
+
+}
+
+/* GOOGLE TRANSLATE */
+
+function googleTranslateElementInit() {
+new google.translate.TranslateElement(
+{pageLanguage: 'en'},
+'google_translate_element'
+);
+}
+
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

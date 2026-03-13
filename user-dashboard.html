@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>User Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+height:100vh;
+background:#f1f5f9;
+}
+
+/* sidebar */
+
+.sidebar{
+width:240px;
+background:#1e293b;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.menu li{
+list-style:none;
+padding:12px;
+cursor:pointer;
+border-radius:6px;
+margin-bottom:8px;
+}
+
+.menu li:hover{
+background:#334155;
+}
+
+/* main */
+
+.main{
+flex:1;
+padding:30px;
+overflow:auto;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+/* cards */
+
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+width:200px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.icon{
+font-size:35px;
+margin-bottom:10px;
+}
+
+a{
+text-decoration:none;
+color:black;
+}
+
+.logout{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* timetable */
+
+.section{
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+}
+
+table th, table td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>User Panel</h2>
+
+<ul class="menu">
+
+<li>Dashboard</li>
+
+<li>
+<a href="https://www.openstreetmap.org/search?lat=18.060407&lon=83.405735&zoom=17#map=17/18.060405/83.405730" style="color:white;">
+Campus Map
+</a>
+</li>
+
+<li>
+<a href="https://mvgr-explore.lovable.app" style="color:white;">
+Indoor Map
+</a>
+</li>
+
+<li onclick="showTimetable()">Timetable</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Hello User 👋</h2>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<div class="cards">
+
+<a href="https://www.openstreetmap.org/search?lat=18.060407&lon=83.405735&zoom=17#map=17/18.060405/83.405730">
+
+<div class="card">
+
+<div class="icon">🗺</div>
+
+<h3>Campus Map</h3>
+
+</div>
+
+</a>
+
+<a href="https://mvgr-explore.lovable.app">
+
+<div class="card">
+
+<div class="icon">🏫</div>
+
+<h3>Indoor Map</h3>
+
+</div>
+
+</a>
+
+<div class="card" onclick="showTimetable()">
+
+<div class="icon">📅</div>
+
+<h3>View Timetable</h3>
+
+</div>
+
+</div>
+
+<!-- Timetable Section -->
+
+<div id="timetableSection" class="section" style="display:none">
+
+<h3>Class Timetable</h3>
+
+<table id="timeTable">
+
+<tr>
+
+<th>Subject</th>
+
+<th>Room</th>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+window.location="home.html";
+}
+
+/* show timetable */
+
+function showTimetable(){
+
+document.getElementById("timetableSection").style.display="block";
+
+loadTimetable();
+
+}
+
+/* load timetable from admin */
+
+function loadTimetable(){
+
+let timetable = JSON.parse(localStorage.getItem("timetable")) || [];
+
+let table=document.getElementById("timeTable");
+
+table.innerHTML="<tr><th>Subject</th><th>Room</th></tr>";
+
+timetable.forEach(t=>{
+table.innerHTML+=`<tr><td>${t.sub}</td><td>${t.room}</td></tr>`;
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

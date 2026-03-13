@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Smart Campus Navigator</title>
+
+<style>
+
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+/* Body */
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(270deg,#1e3a8a,#2563eb,#22c55e,#06b6d4);
+background-size:800% 800%;
+animation:gradientShift 12s ease infinite;
+color:white;
+}
+
+/* Gradient animation */
+
+@keyframes gradientShift{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating circles */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.1);
+animation:float 10s linear infinite;
+}
+
+.circle:nth-child(1){
+width:200px;
+height:200px;
+top:10%;
+left:15%;
+}
+
+.circle:nth-child(2){
+width:300px;
+height:300px;
+bottom:10%;
+right:10%;
+}
+
+.circle:nth-child(3){
+width:150px;
+height:150px;
+bottom:30%;
+left:30%;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
+100%{transform:translateY(0);}
+}
+
+/* Glass container */
+
+.container{
+position:relative;
+text-align:center;
+background:rgba(0,0,0,0.35);
+padding:70px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation:fadeUp 1.5s ease;
+}
+
+/* Title */
+
+h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+/* Subtitle */
+
+p{
+font-size:18px;
+margin-bottom:40px;
+color:#e5e7eb;
+}
+
+/* Buttons */
+
+button{
+padding:14px 35px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* Start button */
+
+.start{
+background:#22c55e;
+color:white;
+}
+
+.start:hover{
+transform:scale(1.1);
+background:#16a34a;
+}
+
+/* About button */
+
+.about{
+background:white;
+color:#111827;
+}
+
+.about:hover{
+transform:scale(1.1);
+background:#e5e7eb;
+}
+
+/* fade animation */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- floating circles -->
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<!-- main content -->
+
+<div class="container">
+
+<h1>Smart Campus Navigator</h1>
+
+<p>Navigate your campus easily. Find blocks, floors, and classrooms instantly.</p>
+
+<button class="start" onclick="startApp()">Get Started</button>
+
+<button class="about" onclick="aboutApp()">About</button>
+
+</div>
+
+<script>
+
+function startApp(){
+window.location="roles.html";
+}
+
+function aboutApp(){
+alert("Smart Campus Navigator helps students and visitors easily navigate the campus and find classrooms quickly.");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Register</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3a8a,#2563eb,#22c55e);
+font-family:Segoe UI;
+}
+
+.register-box{
+background:rgba(0,0,0,0.45);
+padding:40px;
+border-radius:12px;
+color:white;
+text-align:center;
+}
+
+input{
+width:250px;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+}
+
+button{
+width:260px;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#22c55e;
+color:white;
+}
+
+.login{
+background:#3b82f6;
+text-align:center ;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+<h2>User Register</h2>
+
+<input type="text" id="name" placeholder="Name"><br>
+
+<input type="email" id="email" placeholder="Email"><br>
+
+<input type="password" id="password" placeholder="Password"><br>
+
+<input type="password" id="confirm" placeholder="Confirm Password"><br>
+
+<button onclick="register()">Register</button>
+
+<p class="login-link">
+Already have an account? 
+<a href="user-login.html">Login</a>
+
+</p>
+
+</div>
+
+<script>
+
+function register(){
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let pass=document.getElementById("password").value.trim();
+let confirm=document.getElementById("confirm").value.trim();
+
+/* name validation */
+
+if(name===""){
+alert("Enter your name");
+return;
+}
+
+/* email validation */
+
+let pattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!email.match(pattern)){
+alert("Enter valid email");
+return;
+}
+
+/* password validation */
+
+if(pass.length<6){
+alert("Password must be at least 6 characters");
+return;
+}
+
+/* confirm password */
+
+if(pass!==confirm){
+alert("Passwords do not match");
+return;
+}
+
+/* store user */
+
+localStorage.setItem("userEmail",email);
+localStorage.setItem("userPass",pass);
+
+alert("Registration Successful");
+
+window.location="user-login.html";
+
+}
+
+function goLogin(){
+
+window.location="user-login.html";
+
+}
+
+</script>
+
+</body>
+</html>

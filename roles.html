@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Select Role</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2563eb,#22c55e);
+color:white;
+}
+
+/* container */
+
+.container{
+text-align:center;
+}
+
+h1{
+margin-bottom:40px;
+}
+
+/* cards layout */
+
+.cards{
+display:flex;
+gap:30px;
+}
+
+/* card */
+
+.card{
+background:white;
+color:#111;
+padding:40px;
+border-radius:12px;
+width:200px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+transform:scale(1.1);
+}
+
+/* icons */
+
+.icon{
+font-size:40px;
+margin-bottom:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Select Access Mode</h1>
+
+<div class="cards">
+
+<div class="card" onclick="admin()">
+<div class="icon">👨‍💼</div>
+<h3>Admin</h3>
+<p>Manage campus data</p>
+</div>
+
+<div class="card" onclick="user()">
+<div class="icon">🎓</div>
+<h3>User</h3>
+<p>Students & Staff</p>
+</div>
+
+<div class="card" onclick="guest()">
+<div class="icon">👤</div>
+<h3>Guest</h3>
+<p>Visitors navigation</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function admin(){
+window.location="admin.html";
+}
+
+function user(){
+window.location="user-register.html";
+}
+
+function guest(){
+window.location="guest-dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

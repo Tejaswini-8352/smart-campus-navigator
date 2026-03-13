@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Login</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3a8a,#2563eb,#22c55e);
+font-family:Segoe UI;
+}
+
+.login-box{
+background:rgba(0,0,0,0.45);
+padding:40px;
+border-radius:12px;
+color:white;
+text-align:center;
+}
+
+input{
+width:250px;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+}
+
+button{
+width:260px;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Admin Login</h2>
+
+<input type="text" id="username" placeholder="Admin Username"><br>
+
+<input type="password" id="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+<a href="user-register.html">Register</a>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+/* sample credentials */
+
+if(user==="admin" && pass==="12345"){
+
+/* redirect to dashboard */
+
+window.location="user-dashboard.html";
+
+}
+else{
+
+alert("Invalid Login");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
